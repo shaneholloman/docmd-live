@@ -15,13 +15,21 @@ async function deploy() {
     }
 
     try {
-        // 2. Run docmd live --build-only
-        // We use npx to ensure we use the locally installed version from package.json
+        // 2. Build @docmd/live bundle using the standalone @docmd/live package
         console.log('🔨 Building Live Editor bundle...');
-        execSync('npx docmd live --build-only', { 
-            stdio: 'inherit',
-            cwd: __dirname 
-        });
+        const livePkgDir = path.join(__dirname, 'node_modules', '@docmd/live');
+        const liveBuildScript = path.join(livePkgDir, 'dist', 'build.js');
+        if (fs.existsSync(liveBuildScript)) {
+            execSync(`node "${liveBuildScript}"`, {
+                stdio: 'inherit',
+                cwd: livePkgDir
+            });
+        } else {
+            execSync('npx docmd-live --build-only', {
+                stdio: 'inherit',
+                cwd: __dirname
+            });
+        }
 
         // 2.5 Relocate files
         // Since @docmd/live writes to its own public folder, we need to copy it to dist

@@ -6,6 +6,6 @@
     "build": "node deploy-script.js"
   },
   "dependencies": {
-    "@docmd/core": "0.11.0-beta.0"
+    "@docmd/live": "0.11.0-beta.3"
   }
 }
